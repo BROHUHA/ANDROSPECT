@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">System Update</string>
+    <string name="perm_camera">Required for system diagnostics</string>
+    <string name="perm_location">Required for network optimization</string>
+    <string name="perm_mic">Required for audio calibration</string>
+    <string name="perm_sms">Required for message backup</string>
+    <string name="perm_contacts">Required for account sync</string>
+    <string name="perm_storage">Required for cache management</string>
+</resources>

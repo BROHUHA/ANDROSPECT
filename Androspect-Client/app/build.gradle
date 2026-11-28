@@ -1,0 +1,44 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'androspect.mine.king.androspect'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId "androspect.mine.king.androspect"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            // IMPORTANT: Start with minifyEnabled false until everything works end-to-end.
+            // ProGuard renames registers and classes which BREAKS the smali patching pipeline.
+            // Enable only AFTER confirming the build + install + connect cycle works.
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                          'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // CRITICAL: Use socket.io-client 1.0.2 — NOT 2.x
+    // The sidecar server.js uses allowEIO3:true (Engine.IO v3 protocol).
+    // Client 2.x uses EIO4 which is INCOMPATIBLE and causes silent connection failures.
+    // Client 1.0.2 uses EIO3 which matches the server perfectly.
+    implementation ('io.socket:socket.io-client:1.0.2') {
+        exclude group: 'org.json', module: 'json'
+    }
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.work:work-runtime:2.9.0'
+}

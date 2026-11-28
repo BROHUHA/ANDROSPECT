@@ -1,0 +1,25 @@
+# Dependencies & Build Outputs
+bower_components/
+node_modules/
+dist/
+target/
+Androspect/src-tauri/target/
+
+# Temp & Output APKs
+Output/
+Androspect/Output/
+Androspect/Factory/_bind_temp/
+Androspect/Factory/temp/
+Androspect/Factory/build-tools/
+Androspect/Factory/cmdline-tools/
+Androspect/Factory/platform-tools/
+Androspect/Factory/test_out*.apk
+*.apk
+*.idsig
+build.keystore
+*.bak
+
+# Archives & Logs
+*.tgz
+*.log
+*.zip

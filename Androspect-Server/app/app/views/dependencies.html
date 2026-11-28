@@ -1,0 +1,251 @@
+<div class="ui segment h100" style="overflow-y: auto; padding: 15px;">
+
+    <!-- Header -->
+    <div class="ui horizontal segments" style="margin-bottom: 15px;">
+        <div class="ui segment">
+            <h3 class="ui header">
+                <i class="download icon"></i>
+                <div class="content">
+                    Dependency Manager
+                    <div class="sub header">Check and install required dependencies</div>
+                </div>
+            </h3>
+        </div>
+        <div class="ui right aligned segment">
+            <button class="ui labeled icon teal button" ng-click="checkAllDeps()" ng-disabled="depChecking">
+                <i class="sync icon" ng-class="{'loading': depChecking}"></i>
+                Check All
+            </button>
+            <button class="ui labeled icon green button" ng-click="installAllMissing()" ng-disabled="depChecking || !hasMissingDeps()" style="margin-left: 5px;">
+                <i class="download icon"></i>
+                Install All Missing
+            </button>
+        </div>
+    </div>
+
+    <!-- Overall Status Banner -->
+    <div class="ui message" ng-class="{'positive': allDepsInstalled(), 'warning': !allDepsInstalled() && !depChecking, 'info': depChecking}" style="margin-bottom: 15px;">
+        <div class="header">
+            <i class="icon" ng-class="{'check circle': allDepsInstalled(), 'exclamation triangle': !allDepsInstalled() && !depChecking, 'spinner loading': depChecking}"></i>
+            <span ng-if="depChecking">Checking dependencies...</span>
+            <span ng-if="!depChecking && allDepsInstalled()">All dependencies are installed!</span>
+            <span ng-if="!depChecking && !allDepsInstalled()">Some dependencies are missing or not detected</span>
+        </div>
+        <p ng-if="!depChecking && !allDepsInstalled()">Install the missing dependencies below to use all features.</p>
+    </div>
+
+    <!-- Dependency Cards -->
+    <div class="ui three stackable cards">
+
+        <!-- Java JDK -->
+        <div class="ui card" ng-class="{'green': deps.java.installed, 'red': !deps.java.installed && deps.java.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="coffee icon"></i> Java JDK
+                    <div class="ui mini label right floated" ng-class="{'green': deps.java.installed, 'red': !deps.java.installed && deps.java.checked, 'grey': !deps.java.checked}">
+                        <span ng-if="deps.java.installed">Installed</span>
+                        <span ng-if="!deps.java.installed && deps.java.checked">Missing</span>
+                        <span ng-if="!deps.java.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">Required for APK building & signing</div>
+                <div class="description">
+                    <p ng-if="deps.java.version" style="color: #21ba45;"><i class="check icon"></i> Version: {{deps.java.version}}</p>
+                    <p ng-if="!deps.java.installed && deps.java.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> Java is required to compile and sign APK files.
+                    </p>
+                    <p ng-if="deps.java.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('java')" ng-disabled="deps.java.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic orange button" ng-click="downloadDep('java')" ng-disabled="deps.java.installed || deps.java.installing">
+                        <i class="external icon"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node.js -->
+        <div class="ui card" ng-class="{'green': deps.node.installed, 'red': !deps.node.installed && deps.node.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="node js icon"></i> Node.js
+                    <div class="ui mini label right floated" ng-class="{'green': deps.node.installed, 'red': !deps.node.installed && deps.node.checked, 'grey': !deps.node.checked}">
+                        <span ng-if="deps.node.installed">Installed</span>
+                        <span ng-if="!deps.node.installed && deps.node.checked">Missing</span>
+                        <span ng-if="!deps.node.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">Required for running the server</div>
+                <div class="description">
+                    <p ng-if="deps.node.version" style="color: #21ba45;"><i class="check icon"></i> Version: {{deps.node.version}}</p>
+                    <p ng-if="!deps.node.installed && deps.node.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> Node.js runtime is needed for the Electron server.
+                    </p>
+                    <p ng-if="deps.node.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('node')" ng-disabled="deps.node.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic orange button" ng-click="downloadDep('node')" ng-disabled="deps.node.installed || deps.node.installing">
+                        <i class="external icon"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- npm -->
+        <div class="ui card" ng-class="{'green': deps.npm.installed, 'red': !deps.npm.installed && deps.npm.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="npm icon"></i> npm
+                    <div class="ui mini label right floated" ng-class="{'green': deps.npm.installed, 'red': !deps.npm.installed && deps.npm.checked, 'grey': !deps.npm.checked}">
+                        <span ng-if="deps.npm.installed">Installed</span>
+                        <span ng-if="!deps.npm.installed && deps.npm.checked">Missing</span>
+                        <span ng-if="!deps.npm.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">Required for managing packages</div>
+                <div class="description">
+                    <p ng-if="deps.npm.version" style="color: #21ba45;"><i class="check icon"></i> Version: {{deps.npm.version}}</p>
+                    <p ng-if="!deps.npm.installed && deps.npm.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> npm ships with Node.js. Install Node.js to get npm.
+                    </p>
+                    <p ng-if="deps.npm.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('npm')" ng-disabled="deps.npm.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic orange button" ng-click="downloadDep('npm')" ng-disabled="deps.npm.installed || deps.npm.installing">
+                        <i class="external icon"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Electron -->
+        <div class="ui card" ng-class="{'green': deps.electron.installed, 'red': !deps.electron.installed && deps.electron.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="bolt icon"></i> Electron
+                    <div class="ui mini label right floated" ng-class="{'green': deps.electron.installed, 'red': !deps.electron.installed && deps.electron.checked, 'grey': !deps.electron.checked}">
+                        <span ng-if="deps.electron.installed">Installed</span>
+                        <span ng-if="!deps.electron.installed && deps.electron.checked">Missing</span>
+                        <span ng-if="!deps.electron.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">Required for the desktop application</div>
+                <div class="description">
+                    <p ng-if="deps.electron.version" style="color: #21ba45;"><i class="check icon"></i> Version: {{deps.electron.version}}</p>
+                    <p ng-if="!deps.electron.installed && deps.electron.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> Run <code>npm install</code> in AhMyth-Server to install Electron.
+                    </p>
+                    <p ng-if="deps.electron.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('electron')" ng-disabled="deps.electron.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic blue button" ng-click="installNpmDep('electron')" ng-disabled="deps.electron.installing">
+                        <i class="terminal icon"></i> {{deps.electron.installing ? 'Installing...' : 'npm install'}}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADB (Android Debug Bridge) -->
+        <div class="ui card" ng-class="{'green': deps.adb.installed, 'red': !deps.adb.installed && deps.adb.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="android icon"></i> ADB
+                    <div class="ui mini label right floated" ng-class="{'green': deps.adb.installed, 'red': !deps.adb.installed && deps.adb.checked, 'grey': !deps.adb.checked}">
+                        <span ng-if="deps.adb.installed">Installed</span>
+                        <span ng-if="!deps.adb.installed && deps.adb.checked">Missing</span>
+                        <span ng-if="!deps.adb.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">Optional - for device communication</div>
+                <div class="description">
+                    <p ng-if="deps.adb.version" style="color: #21ba45;"><i class="check icon"></i> Version: {{deps.adb.version}}</p>
+                    <p ng-if="!deps.adb.installed && deps.adb.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> ADB is optional but useful for pushing APKs to connected devices.
+                    </p>
+                    <p ng-if="deps.adb.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('adb')" ng-disabled="deps.adb.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic orange button" ng-click="downloadDep('adb')" ng-disabled="deps.adb.installed || deps.adb.installing">
+                        <i class="external icon"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- npm modules (socket.io, angular, etc.) -->
+        <div class="ui card" ng-class="{'green': deps.modules.installed, 'red': !deps.modules.installed && deps.modules.checked}">
+            <div class="content">
+                <div class="header">
+                    <i class="boxes icon"></i> npm Modules
+                    <div class="ui mini label right floated" ng-class="{'green': deps.modules.installed, 'red': !deps.modules.installed && deps.modules.checked, 'grey': !deps.modules.checked}">
+                        <span ng-if="deps.modules.installed">Installed</span>
+                        <span ng-if="!deps.modules.installed && deps.modules.checked">Missing</span>
+                        <span ng-if="!deps.modules.checked">Unknown</span>
+                    </div>
+                </div>
+                <div class="meta">socket.io, angular, geoip-lite, etc.</div>
+                <div class="description">
+                    <p ng-if="deps.modules.version" style="color: #21ba45;"><i class="check icon"></i> {{deps.modules.version}}</p>
+                    <p ng-if="!deps.modules.installed && deps.modules.checked" style="color: #db2828;">
+                        <i class="warning icon"></i> Run <code>npm install</code> in the app directory to install all required modules.
+                    </p>
+                    <p ng-if="deps.modules.checking"><i class="spinner loading icon"></i> Checking...</p>
+                </div>
+            </div>
+            <div class="extra content">
+                <div class="ui two buttons">
+                    <button class="ui basic teal button" ng-click="checkDep('modules')" ng-disabled="deps.modules.checking">
+                        <i class="sync icon"></i> Check
+                    </button>
+                    <button class="ui basic blue button" ng-click="installNpmDep('modules')" ng-disabled="deps.modules.installing">
+                        <i class="terminal icon"></i> {{deps.modules.installing ? 'Installing...' : 'npm install'}}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Install Progress Log -->
+    <div class="ui segment" style="margin-top: 15px;" ng-show="depLogs.length > 0">
+        <h4 class="ui header">
+            <i class="terminal icon"></i>
+            <div class="content">Install Log</div>
+        </h4>
+        <div class="ui inverted black segment" style="max-height: 150px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 12px;" id="depLog">
+            <div ng-repeat="entry in depLogs">
+                <span style="color: #888;">{{entry.date}}</span>
+                <span ng-style="{'color': entry.color}"> {{entry.msg}}</span>
+            </div>
+        </div>
+        <button class="ui mini basic button" ng-click="depLogs = []" style="margin-top: 5px;">
+            <i class="eraser icon"></i> Clear Log
+        </button>
+    </div>
+
+</div>

@@ -1,0 +1,13 @@
+{
+  "name": "androspect-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Androspect root workspace launcher",
+  "scripts": {
+    "dev": "npm --prefix Androspect run dev",
+    "start": "cmd /c start.bat",
+    "stop": "cmd /c stop.bat",
+    "build": "npm --prefix Androspect run build",
+    "tauri": "npm --prefix Androspect run tauri --"
+  }
+}
