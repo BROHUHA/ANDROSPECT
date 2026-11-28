@@ -154,7 +154,11 @@
 
     /* ---- Hero: Giant Condensed Wordmark + Dual Caption ---- */
     .hero {
-      padding: clamp(36px, 7vh, 88px) 0 clamp(56px, 9vh, 110px);
+      min-height: calc(100svh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 6vh, 80px) 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -479,6 +483,10 @@
         height: 54px;
         gap: 8px;
       }
+      .hero {
+        min-height: calc(100svh - 54px);
+        padding: 24px 0 32px;
+      }
       .nav-bar a {
         font-size: 0.7rem;
         letter-spacing: 0.05em;
@@ -662,8 +670,42 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
     (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Smooth inertial fluid scrolling (Lenis)
+      if (!prefersReduced && typeof Lenis !== 'undefined') {
+        var lenis = new Lenis({
+          duration: 1.25,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          smoothWheel: true,
+          wheelMultiplier: 0.9,
+          touchMultiplier: 1.4
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Smooth anchor navigation
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var id = anchor.getAttribute('href');
+            if (!id || id === '#') return;
+            var target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -64, duration: 1.2 });
+            }
+          });
+        });
+      }
+
+      // Fade-in reveal observer
       var els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
         els.forEach(function (el) { el.classList.add('is-visible'); });
@@ -676,7 +718,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
 
       els.forEach(function (el) { observer.observe(el); });
     })();
