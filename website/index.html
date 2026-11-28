@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Androspect — Android Device Management &amp; Telemetry</title>
+  <meta name="description" content="Androspect is a Tauri v2 + React desktop platform for Android device management, telemetry, and APK build automation." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --cyan: #1cc8db;
+      --gold: #fbc02d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(28, 200, 219, 0.12), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(251, 192, 45, 0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; letter-spacing: 0.04em; text-decoration: none; color: var(--text); }
+    .brand img { width: 32px; height: 32px; }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
+    nav a:hover { color: var(--text); }
+
+    .hero { text-align: center; padding: 84px 0 64px; }
+    .hero-logo { width: 88px; height: 88px; margin-bottom: 24px; filter: drop-shadow(0 0 24px rgba(28, 200, 219, 0.25)); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; color: var(--cyan);
+      background: rgba(28, 200, 219, 0.1); border: 1px solid rgba(28, 200, 219, 0.25);
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.02em; }
+    h1 span { color: var(--cyan); }
+    .subtitle { max-width: 620px; margin: 0 auto 34px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0ea5e9); color: #081018; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px; padding: 32px 0 72px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--gold); }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="Androspect logo" />
+        <span>ANDROSPECT</span>
+      </a>
+      <nav>
+        <a href="https://github.com/BROHUHA/ANDROSPECT">GitHub</a>
+        <a href="https://github.com/BROHUHA/ANDROSPECT/releases">Releases</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero-logo" src="/logo.png" alt="Androspect" />
+        <div class="badge">v0.1.0 • Windows x64 Desktop</div>
+        <h1>Modern Android <span>Telemetry</span> &amp; Device Management</h1>
+        <p class="subtitle">
+          Built with Tauri v2, React, and TypeScript — featuring real-time device monitoring,
+          automated APK build &amp; signing workflows, and cross-network connection management.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">Download v0.1.0</a>
+          <a class="btn btn-secondary" href="https://github.com/BROHUHA/ANDROSPECT">View Source</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Tauri v2 Desktop</h3>
+          <p>Lightweight native Rust shell paired with a fast React + TypeScript interface and integrated process supervision.</p>
+        </div>
+        <div class="card">
+          <h3>Automated Build Pipeline</h3>
+          <p>Local build server with apktool, zipalign, and v1/v2/v3 apksigner support for modern Android targets.</p>
+        </div>
+        <div class="card">
+          <h3>Network &amp; Firewall Ready</h3>
+          <p>Automatic LAN/WAN detection, Socket.IO listener management, and built-in Windows Firewall checks.</p>
+        </div>
+        <div class="card">
+          <h3>Live Device Inspection</h3>
+          <p>Real-time telemetry, file browsing, location, and diagnostic panels for authorized test devices.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Androspect. For authorized testing and educational research only.</span>
+      <span><a href="https://github.com/BROHUHA/ANDROSPECT">github.com/BROHUHA/ANDROSPECT</a></span>
+    </footer>
+  </div>
+</body>
+</html>
