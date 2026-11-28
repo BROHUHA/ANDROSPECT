@@ -32,7 +32,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background: var(--bg);
     }
 
@@ -62,38 +61,33 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(20px);
-        filter: blur(4px);
+        transform: translate3d(0, 18px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
     .hero-anim {
       opacity: 0;
-      animation: fadeUp 0.8s var(--ease) forwards;
+      animation: fadeUp 0.7s var(--ease) forwards;
       animation-delay: var(--delay, 0ms);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      filter: blur(4px);
+      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 0.75s var(--ease),
-        transform 0.75s var(--ease),
-        filter 0.75s var(--ease);
+        opacity 0.65s var(--ease),
+        transform 0.65s var(--ease);
       transition-delay: var(--delay, 0ms);
       will-change: opacity, transform;
     }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
+      transform: translate3d(0, 0, 0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -485,7 +479,15 @@
       }
       .hero {
         min-height: calc(100svh - 54px);
-        padding: 24px 0 32px;
+        justify-content: space-between;
+        padding: 20px 0 24px;
+      }
+      .hero-main {
+        margin: auto 0;
+      }
+      .hero-actions {
+        margin-top: 24px;
+        width: 100%;
       }
       .nav-bar a {
         font-size: 0.7rem;
@@ -533,16 +535,18 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <h1 class="hero-title hero-anim" style="--delay: 40ms;">ANDROSPECT</h1>
+      <div class="hero-main">
+        <h1 class="hero-title hero-anim" style="--delay: 40ms;">ANDROSPECT</h1>
 
-      <div class="hero-meta">
-        <div class="hero-col hero-anim" style="--delay: 140ms;">
-          ANDROID TELEMETRY &amp;<br />
-          DEVICE MANAGEMENT SUITE
-        </div>
-        <div class="hero-col hero-anim" style="--delay: 220ms;">
-          BUILT WITH TAURI V2,<br />
-          REACT &amp; NODE.JS SIDECAR
+        <div class="hero-meta">
+          <div class="hero-col hero-anim" style="--delay: 140ms;">
+            ANDROID TELEMETRY &amp;<br />
+            DEVICE MANAGEMENT SUITE
+          </div>
+          <div class="hero-col hero-anim" style="--delay: 220ms;">
+            BUILT WITH TAURI V2,<br />
+            REACT &amp; NODE.JS SIDECAR
+          </div>
         </div>
       </div>
 
@@ -675,14 +679,13 @@
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Smooth inertial fluid scrolling (Lenis)
+      // Smooth inertial fluid scrolling (Lenis for desktop wheel; native 120Hz touch inertia on mobile)
       if (!prefersReduced && typeof Lenis !== 'undefined') {
         var lenis = new Lenis({
-          duration: 1.25,
-          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          lerp: 0.1,
           smoothWheel: true,
-          wheelMultiplier: 0.9,
-          touchMultiplier: 1.4
+          syncTouch: false,
+          wheelMultiplier: 1
         });
 
         function raf(time) {
@@ -699,7 +702,7 @@
             var target = document.querySelector(id);
             if (target) {
               e.preventDefault();
-              lenis.scrollTo(target, { offset: -64, duration: 1.2 });
+              lenis.scrollTo(target, { offset: -64, duration: 1.0 });
             }
           });
         });
