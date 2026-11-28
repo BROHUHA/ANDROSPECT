@@ -1,134 +1,698 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="monochrome">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Androspect — Android Device Management &amp; Telemetry</title>
-  <meta name="description" content="Androspect is a Tauri v2 + React desktop platform for Android device management, telemetry, and APK build automation." />
+  <title>ANDROSPECT — Tactical Android Telemetry &amp; Device Management</title>
+  <meta name="description" content="Androspect is a Tauri v2 + React desktop platform for Android telemetry, device management, and automated APK build workflows." />
   <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --cyan: #1cc8db;
-      --gold: #fbc02d;
+    @font-face {
+      font-family: 'Rostex';
+      src: url('/fonts/rostex.regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ============================================================
+       ANDROSPECT — Stealth Titanium Tactical HUD (Monochrome Glass)
+       ============================================================ */
+    :root {
+      --bg-app: #050507;
+      --bg-card: #0c0c0e;
+      --bg-card-hover: #141417;
+      --bg-input: #08080a;
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --border-glass-hover: rgba(255, 255, 255, 0.24);
+      --border-active: rgba(255, 255, 255, 0.42);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #52525b;
+      --pill-bg: rgba(255, 255, 255, 0.05);
+      --pill-border: rgba(255, 255, 255, 0.18);
+      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-logo: 'Rostex', 'Inter', sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(28, 200, 219, 0.12), transparent 45%),
-                  radial-gradient(circle at 80% 10%, rgba(251, 192, 45, 0.10), transparent 40%),
-                  var(--bg);
-      color: var(--text);
+      font-family: var(--font-primary);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Subtle Tactical HUD Grid Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, black 20%, transparent 80%);
+      z-index: 0;
+    }
+
+    /* Subtle Titanium Ambient Glow */
+    body::after {
+      content: "";
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- Fade-in Reveal Animations ---- */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(4px);
+      transition:
+        opacity 0.7s var(--ease-out),
+        transform 0.7s var(--ease-out),
+        filter 0.7s var(--ease-out);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeUpIn 0.75s var(--ease-out) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-anim {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ---- Top HUD Bar ---- */
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 22px 0; border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5, 5, 7, 0.78);
+      border-bottom: 1px solid var(--border-glass);
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; letter-spacing: 0.04em; text-decoration: none; color: var(--text); }
-    .brand img { width: 32px; height: 32px; }
-    nav { display: flex; gap: 20px; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.15s; }
-    nav a:hover { color: var(--text); }
 
-    .hero { text-align: center; padding: 84px 0 64px; }
-    .hero-logo { width: 88px; height: 88px; margin-bottom: 24px; filter: drop-shadow(0 0 24px rgba(28, 200, 219, 0.25)); }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600; color: var(--cyan);
-      background: rgba(28, 200, 219, 0.1); border: 1px solid rgba(28, 200, 219, 0.25);
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .brand:hover img { transform: scale(1.06); }
+
+    .brand-wordmark {
+      font-family: var(--font-logo);
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      transition: color 150ms ease;
+    }
+
+    nav a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-primary) !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-active);
+    }
+
+    /* ---- Hero Section ---- */
+    .hero {
+      padding: 92px 0 64px;
+      text-align: center;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      margin-bottom: 26px;
+    }
+
+    .hero-logo {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      margin-bottom: 22px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fafafa;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
       margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.02em; }
-    h1 span { color: var(--cyan); }
-    .subtitle { max-width: 620px; margin: 0 auto 34px; color: var(--muted); font-size: 1.1rem; }
-    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
-      text-decoration: none; transition: transform 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0ea5e9); color: #081018; }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
+    .btn-primary {
+      background: #fafafa;
+      color: #050507;
+      border: 1px solid #fafafa;
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-glass-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ---- Tactical Terminal Preview ---- */
+    .terminal-card {
+      position: relative;
+      max-width: 780px;
+      margin: 56px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border-glass);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .terminal-body {
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      background: #050507;
+    }
+
+    .t-prompt { color: var(--text-primary); }
+    .t-muted { color: var(--text-muted); }
+    .t-ok { color: #fafafa; }
+
+    /* ---- Section Headings ---- */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 84px 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- Liquid Glass Cards ---- */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px; padding: 32px 0 72px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--gold); }
-    .card p { color: var(--muted); font-size: 0.92rem; }
 
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--muted); font-size: 0.85rem;
+    .glass-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 22px;
+      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
     }
-    footer a { color: var(--cyan); text-decoration: none; }
+
+    .glass-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-glass-hover);
+      transform: translateY(-2px);
+    }
+
+    /* HUD Corner Brackets */
+    .corner {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: rgba(255, 255, 255, 0.25);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-glass);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .glass-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .glass-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ---- Architecture Table ---- */
+    .arch-table {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .arch-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.5fr 0.7fr 2fr;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-glass);
+      font-size: 0.86rem;
+      align-items: center;
+    }
+
+    .arch-row:last-child { border-bottom: none; }
+
+    .arch-head {
+      background: rgba(255, 255, 255, 0.02);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .muted { color: var(--text-secondary); }
+
+    @media (max-width: 760px) {
+      .arch-row { grid-template-columns: 1fr; gap: 4px; }
+      .arch-head { display: none; }
+      nav a:not(.nav-cta) { display: none; }
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      margin-top: 88px;
+      border-top: 1px solid var(--border-glass);
+      padding: 28px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+    }
+
+    footer a:hover { color: var(--text-primary); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <header>
+    <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/logo.png" alt="Androspect logo" />
-        <span>ANDROSPECT</span>
+        <img src="/logo.png" alt="Androspect Logo" />
+        <span class="brand-wordmark">ANDROSPECT</span>
       </a>
       <nav>
-        <a href="https://github.com/BROHUHA/ANDROSPECT">GitHub</a>
-        <a href="https://github.com/BROHUHA/ANDROSPECT/releases">Releases</a>
+        <a href="#features">FEATURES</a>
+        <a href="#architecture">ARCHITECTURE</a>
+        <a href="https://github.com/BROHUHA/ANDROSPECT">GITHUB</a>
+        <a class="nav-cta" href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">DOWNLOAD v0.1.0</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-logo-wrap hero-anim" style="--delay: 40ms;">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
         <img class="hero-logo" src="/logo.png" alt="Androspect" />
-        <div class="badge">v0.1.0 • Windows x64 Desktop</div>
-        <h1>Modern Android <span>Telemetry</span> &amp; Device Management</h1>
-        <p class="subtitle">
-          Built with Tauri v2, React, and TypeScript — featuring real-time device monitoring,
-          automated APK build &amp; signing workflows, and cross-network connection management.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">Download v0.1.0</a>
-          <a class="btn btn-secondary" href="https://github.com/BROHUHA/ANDROSPECT">View Source</a>
-        </div>
-      </section>
+      </div>
 
-      <section class="grid">
-        <div class="card">
-          <h3>Tauri v2 Desktop</h3>
-          <p>Lightweight native Rust shell paired with a fast React + TypeScript interface and integrated process supervision.</p>
-        </div>
-        <div class="card">
-          <h3>Automated Build Pipeline</h3>
-          <p>Local build server with apktool, zipalign, and v1/v2/v3 apksigner support for modern Android targets.</p>
-        </div>
-        <div class="card">
-          <h3>Network &amp; Firewall Ready</h3>
-          <p>Automatic LAN/WAN detection, Socket.IO listener management, and built-in Windows Firewall checks.</p>
-        </div>
-        <div class="card">
-          <h3>Live Device Inspection</h3>
-          <p>Real-time telemetry, file browsing, location, and diagnostic panels for authorized test devices.</p>
-        </div>
-      </section>
-    </main>
+      <div class="hero-anim" style="--delay: 110ms;">
+        <span class="hud-pill">
+          <span class="status-dot"></span>
+          v0.1.0 &bull; Windows x64 &bull; Tauri v2 + React
+        </span>
+      </div>
 
-    <footer>
-      <span>&copy; 2026 Androspect. For authorized testing and educational research only.</span>
+      <h1 class="hero-anim" style="--delay: 180ms;">
+        Stealth Tactical Android<br />Telemetry &amp; Device Control
+      </h1>
+
+      <p class="subtitle hero-anim" style="--delay: 250ms;">
+        Black Liquid Glass desktop suite for authorized Android security research —
+        combining real-time Socket.IO telemetry, automated APK synthesis, and network readiness diagnostics.
+      </p>
+
+      <div class="actions hero-anim" style="--delay: 320ms;">
+        <a class="btn btn-primary" href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">
+          Download Windows Installer
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/BROHUHA/ANDROSPECT">
+          Explore Repository
+        </a>
+      </div>
+
+      <div class="terminal-card hero-anim" style="--delay: 400ms;">
+        <div class="terminal-bar">
+          <span>[androspect@factory] ~/PayloadStudio</span>
+          <div class="terminal-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$</span> <span class="t-ok">androspect-supervisor --init</span></div>
+          <div class="t-muted">&gt; Checking Windows Firewall rules (ports 42474 + 3001)...</div>
+          <div><span class="t-ok">[✓]</span> Firewall verified — ports open for incoming connections</div>
+          <div><span class="t-ok">[+]</span> Build Server active on <span class="t-ok">localhost:3001</span> (apktool + zipalign + apksigner v1/v2/v3)</div>
+          <div><span class="t-ok">[+]</span> Socket.IO Telemetry Listener active on <span class="t-ok">0.0.0.0:42474</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head reveal">
+        <span class="section-title">// Core Capabilities</span>
+        <span class="section-sub">MODULAR ARCHITECTURE</span>
+      </div>
+
+      <div class="grid">
+        <article class="glass-card reveal" style="--delay: 0ms;">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="card-tag">01 / TAURI V2</span>
+          <h3>Native Rust Supervisor</h3>
+          <p>Automatically launches and monitors the build server and Socket.IO listener, with clean process lifecycle management.</p>
+        </article>
+
+        <article class="glass-card reveal" style="--delay: 80ms;">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="card-tag">02 / BUILD PIPELINE</span>
+          <h3>APK Synthesis &amp; Signing</h3>
+          <p>Streamed SSE build pipeline with apktool, zipalign, dynamic permission patching, and apksigner v1/v2/v3 support.</p>
+        </article>
+
+        <article class="glass-card reveal" style="--delay: 160ms;">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="card-tag">03 / NETWORKING</span>
+          <h3>LAN, WAN &amp; Firewall Ready</h3>
+          <p>Auto-detects active network adapters and public IPs, verifies firewall port rules, and supports custom DDNS/tunnel hosts.</p>
+        </article>
+
+        <article class="glass-card reveal" style="--delay: 240ms;">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="card-tag">04 / TELEMETRY</span>
+          <h3>Real-Time Device Panels</h3>
+          <p>Live telemetry, file manager, SMS/call/contact logs, GPS location, camera, and audio diagnostics in a monochrome HUD.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head reveal">
+        <span class="section-title">// System Topology</span>
+        <span class="section-sub">PORTS &amp; SERVICES</span>
+      </div>
+
+      <div class="arch-table reveal" style="--delay: 80ms;">
+        <div class="arch-row arch-head">
+          <span>Service</span>
+          <span>Entry</span>
+          <span>Port</span>
+          <span>Role</span>
+        </div>
+        <div class="arch-row reveal" style="--delay: 120ms;">
+          <strong>Desktop UI</strong>
+          <span class="mono">Androspect/src/</span>
+          <span class="mono">1420</span>
+          <span class="muted">React + TypeScript Titanium HUD interface</span>
+        </div>
+        <div class="arch-row reveal" style="--delay: 180ms;">
+          <strong>Build Server</strong>
+          <span class="mono">sidecar/build-server.js</span>
+          <span class="mono">3001</span>
+          <span class="muted">HTTP/SSE APK compilation, patching &amp; signing</span>
+        </div>
+        <div class="arch-row reveal" style="--delay: 240ms;">
+          <strong>C2 Listener</strong>
+          <span class="mono">sidecar/server.js</span>
+          <span class="mono">42474</span>
+          <span class="muted">Socket.IO server (EIO3) for connected Android devices</span>
+        </div>
+        <div class="arch-row reveal" style="--delay: 300ms;">
+          <strong>Android Client</strong>
+          <span class="mono">Androspect-Client/</span>
+          <span class="mono">—</span>
+          <span class="muted">Target payload module (androspect.mine.king.androspect)</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal" style="--delay: 60ms;">
+      <span>&copy; 2026 ANDROSPECT &bull; For educational and authorized security research only.</span>
       <span><a href="https://github.com/BROHUHA/ANDROSPECT">github.com/BROHUHA/ANDROSPECT</a></span>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      els.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>
