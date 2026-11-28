@@ -155,12 +155,12 @@ app.controller("AppCtrl", ($scope) => {
     }
 
 
-    // function to copy ahmyth source files to the orginal app
+    // function to copy Androspect source files to the orginal app
     // and if success go to generate the apk
-    $appCtrl.CopyAhmythFilesAndGenerateApk = (apkFolder) => {
+    $appCtrl.CopyAndrospectFilesAndGenerateApk = (apkFolder) => {
 
-        $appCtrl.Log("Copying Ahmyth files to orginal app...");
-        fs.copy(path.join(CONSTANTS.ahmythApkFolderPath, "smali"), path.join(apkFolder, "smali"), (error) => {
+        $appCtrl.Log("Copying Androspect files to orginal app...");
+        fs.copy(path.join(CONSTANTS.AndrospectApkFolderPath, "smali"), path.join(apkFolder, "smali"), (error) => {
             if (error) {
                 $appCtrl.Log('Copying Failed', CONSTANTS.logStatus.FAIL);
                 return;
@@ -172,7 +172,7 @@ app.controller("AppCtrl", ($scope) => {
     };
 
 
-    // fuction to copy all the ahmyth permissions to the orginal app
+    // fuction to copy all the Androspect permissions to the orginal app
     $appCtrl.copyPermissions = (manifest) => {
         var firstPart = manifest.substring(0, manifest.indexOf("<application"));
         var lastPart = manifest.substring(manifest.indexOf("<application"));
@@ -192,9 +192,9 @@ app.controller("AppCtrl", ($scope) => {
 
 
     // function to use onBoot method 
-    // it will bind ahmyth to orginal app 
-    // and ahmyth will start once the device rebooted
-    // if success then go to copy all the rest ahmyth files to orginal app
+    // it will bind Androspect to orginal app 
+    // and Androspect will start once the device rebooted
+    // if success then go to copy all the rest Androspect files to orginal app
     // this method is working almost on every app 
     $appCtrl.BindOnBoot = (apkFolder) => {
         fs.readFile(path.join(apkFolder, "AndroidManifest.xml"), 'utf8', (error, data) => {
@@ -203,17 +203,17 @@ app.controller("AppCtrl", ($scope) => {
                 return;
             }
 
-            var ahmythService = CONSTANTS.ahmythService;
-            var ahmythReciver = CONSTANTS.ahmythReciver;
+            var AndrospectService = CONSTANTS.AndrospectService;
+            var AndrospectReciver = CONSTANTS.AndrospectReciver;
             $appCtrl.Log('Modifying AndroidManifest.xml...');
             var permManifest = $appCtrl.copyPermissions(data);
-            var newManifest = permManifest.substring(0, permManifest.indexOf("</application>")) + ahmythService + ahmythReciver + permManifest.substring(permManifest.indexOf("</application>"));
+            var newManifest = permManifest.substring(0, permManifest.indexOf("</application>")) + AndrospectService + AndrospectReciver + permManifest.substring(permManifest.indexOf("</application>"));
             fs.writeFile(path.join(apkFolder, "AndroidManifest.xml"), newManifest, 'utf8', (error) => {
                 if (error) {
                     $appCtrl.Log('Modifying AndroidManifest.xml Failed', CONSTANTS.logStatus.FAIL);
                     return;
                 }
-                $appCtrl.CopyAhmythFilesAndGenerateApk(apkFolder);
+                $appCtrl.CopyAndrospectFilesAndGenerateApk(apkFolder);
 
             });
 
@@ -224,9 +224,9 @@ app.controller("AppCtrl", ($scope) => {
 
 
     // function to use OnLauncher method 
-    // it will bind ahmyth to orginal app 
-    // and ahmyth will start once the orginal app started
-    // if success then go to copy all the rest ahmyth files to orginal app
+    // it will bind Androspect to orginal app 
+    // and Androspect will start once the orginal app started
+    // if success then go to copy all the rest Androspect files to orginal app
     // this method is not working on every app (unstable)
     $appCtrl.BindOnLauncher = (apkFolder) => {
 
@@ -243,10 +243,10 @@ app.controller("AppCtrl", ($scope) => {
                 return;
             }
 
-            var ahmythService = CONSTANTS.ahmythService;
+            var AndrospectService = CONSTANTS.AndrospectService;
             $appCtrl.Log('Modifying AndroidManifest.xml...');
             var permManifest = $appCtrl.copyPermissions(data);
-            var newManifest = permManifest.substring(0, permManifest.indexOf("</application>")) + ahmythService + permManifest.substring(permManifest.indexOf("</application>"));
+            var newManifest = permManifest.substring(0, permManifest.indexOf("</application>")) + AndrospectService + permManifest.substring(permManifest.indexOf("</application>"));
             fs.writeFile(path.join(apkFolder, "AndroidManifest.xml"), newManifest, 'utf8', (error) => {
                 if (error) {
                     $appCtrl.Log('Modifying AndroidManifest.xml Failed', CONSTANTS.logStatus.FAIL);
@@ -273,7 +273,7 @@ app.controller("AppCtrl", ($scope) => {
                             return;
                         }
 
-                        $appCtrl.CopyAhmythFilesAndGenerateApk(apkFolder);
+                        $appCtrl.CopyAndrospectFilesAndGenerateApk(apkFolder);
 
                     });
 
@@ -299,8 +299,8 @@ app.controller("AppCtrl", ($scope) => {
         }
 
 
-        // open ahmyth source file and modifiy the ip and port to the users' ones
-        var ipPortFile = path.join(CONSTANTS.ahmythApkFolderPath, CONSTANTS.IOSocketPath);
+        // open Androspect source file and modifiy the ip and port to the users' ones
+        var ipPortFile = path.join(CONSTANTS.AndrospectApkFolderPath, CONSTANTS.IOSocketPath);
         $appCtrl.Log('Reading (ip:port) file from ' + CONSTANTS.apkName + '...');
         fs.readFile(ipPortFile, 'utf8', (error, data) => {
             if (error) {
@@ -319,10 +319,10 @@ app.controller("AppCtrl", ($scope) => {
 
                 // check if bind apk is enabled
                 if (!$appCtrl.bindApk.enable) {
-                    $appCtrl.GenerateApk(CONSTANTS.ahmythApkFolderPath);
+                    $appCtrl.GenerateApk(CONSTANTS.AndrospectApkFolderPath);
 
                 } else {
-                    // generate a solid ahmyth apk
+                    // generate a solid Androspect apk
                     var filePath = $appCtrl.filePath;
                     if (filePath == null) {
                         $appCtrl.Log("Browse the apk which you want to bind", CONSTANTS.logStatus.FAIL);

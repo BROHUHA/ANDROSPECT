@@ -6,9 +6,9 @@
     },
     "license": "GNU GPLv3",
     "build": {
-        "appId": "Ahmyth.android.rat",
+        "appId": "Androspect.android.rat",
         "win": {
-            "publisherName": "AhMyth",
+            "publisherName": "Androspect",
             "icon": "build/icon.ico"
         },
         "asarUnpack": "**/app/Factory/**/*"

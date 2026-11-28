@@ -1,5 +1,5 @@
 // Dependency Manager Controller
-// Handles checking, downloading, and installing dependencies for AhMyth
+// Handles checking, downloading, and installing dependencies for Androspect
 
 var exec = require('child_process').exec;
 var shell = require('electron').shell;
