@@ -679,13 +679,16 @@
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Smooth inertial fluid scrolling (Lenis for desktop wheel; native 120Hz touch inertia on mobile)
+      // Smooth inertial fluid scrolling across both desktop wheel and mobile touch
       if (!prefersReduced && typeof Lenis !== 'undefined') {
         var lenis = new Lenis({
-          lerp: 0.1,
+          lerp: 0.085,
           smoothWheel: true,
-          syncTouch: false,
-          wheelMultiplier: 1
+          syncTouch: true,
+          syncTouchLerp: 0.085,
+          touchInertiaExponent: 1.6,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.15
         });
 
         function raf(time) {

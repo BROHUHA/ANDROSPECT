@@ -46,7 +46,10 @@
       "nsis": {
         "installerIcon": "icons/icon.ico",
         "headerImage": "icons/nsis-header.bmp",
-        "sidebarImage": "icons/nsis-sidebar.bmp"
+        "sidebarImage": "icons/nsis-sidebar.bmp",
+        "installerHooks": "nsis-hooks.nsh",
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
       },
       "wix": {
         "bannerPath": "icons/wix-banner.bmp",

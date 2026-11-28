@@ -166,34 +166,32 @@ export default function Dependencies() {
 
     // Try build server first (works in browser mode)
     const serverResults = await checkViaBuildServer();
+    let finalList: Array<{ detected: boolean | null }> = [];
 
     if (serverResults) {
       // Use real results from build server
-      setDeps((prev) =>
-        prev.map((d) => {
-          const result = serverResults[d.key];
-          if (result) {
-            return { ...d, detected: result.detected, version: result.version };
-          }
-          return { ...d, detected: false, version: null };
-        })
-      );
+      const updated = deps.map((d) => {
+        const result = serverResults[d.key];
+        if (result) {
+          return { ...d, detected: result.detected, version: result.version };
+        }
+        return { ...d, detected: false, version: null };
+      });
+      setDeps(updated);
+      finalList = updated;
     } else {
       // Fallback: try Tauri checks
       const results = await Promise.all(
         deps.map((dep) => checkSingleDep(dep))
       );
       setDeps(results);
+      finalList = results;
     }
 
     setChecking(false);
 
-    // Count results after state updates
-    const results = serverResults
-      ? Object.values(serverResults)
-      : deps.map((d) => ({ detected: d.detected }));
-    const found = results.filter((r) => r.detected).length;
-    const missing = results.filter((r) => !r.detected).length;
+    const found = finalList.filter((r) => r.detected).length;
+    const missing = finalList.filter((r) => !r.detected).length;
     addLog(
       `Dependency check complete: ${found} found, ${missing} missing`,
       missing > 0 ? 'error' : 'success'

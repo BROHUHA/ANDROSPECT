@@ -548,6 +548,98 @@ fn check_dependency(app: AppHandle, name: &str) -> DependencyStatus {
                 }
             }
         }
+        "apktool" => {
+            let cwd = std::env::current_dir().unwrap_or_default();
+            if let Some(factory_dir) = resolve_factory_dir(&app, &cwd) {
+                let jar = factory_dir.join("apktool.jar");
+                if jar.exists() {
+                    return DependencyStatus {
+                        name: "apktool".to_string(),
+                        detected: true,
+                        version: Some("Bundled (Factory/apktool.jar)".to_string()),
+                        path: Some(jar.to_string_lossy().to_string()),
+                    };
+                }
+            }
+            DependencyStatus {
+                name: "apktool".to_string(),
+                detected: false,
+                version: None,
+                path: None,
+            }
+        }
+        "signjar" => {
+            let cwd = std::env::current_dir().unwrap_or_default();
+            if let Some(factory_dir) = resolve_factory_dir(&app, &cwd) {
+                let jar = factory_dir.join("sign.jar");
+                if jar.exists() {
+                    return DependencyStatus {
+                        name: "sign.jar".to_string(),
+                        detected: true,
+                        version: Some("Bundled (Factory/sign.jar)".to_string()),
+                        path: Some(jar.to_string_lossy().to_string()),
+                    };
+                }
+            }
+            DependencyStatus {
+                name: "sign.jar".to_string(),
+                detected: false,
+                version: None,
+                path: None,
+            }
+        }
+        "apksigner" => {
+            if let Ok(p) = which::which("apksigner") {
+                return DependencyStatus {
+                    name: "apksigner".to_string(),
+                    detected: true,
+                    version: Some("System PATH".to_string()),
+                    path: Some(p.to_string_lossy().to_string()),
+                };
+            }
+            let cwd = std::env::current_dir().unwrap_or_default();
+            if let Some(factory_dir) = resolve_factory_dir(&app, &cwd) {
+                let direct = factory_dir.join("apksigner.jar");
+                if direct.exists() {
+                    return DependencyStatus {
+                        name: "apksigner".to_string(),
+                        detected: true,
+                        version: Some("Local (Factory/apksigner.jar)".to_string()),
+                        path: Some(direct.to_string_lossy().to_string()),
+                    };
+                }
+                let bt_dir = factory_dir.join("build-tools");
+                if let Ok(entries) = std::fs::read_dir(&bt_dir) {
+                    for entry in entries.flatten() {
+                        let p = entry.path();
+                        let jar = p.join("lib").join("apksigner.jar");
+                        if jar.exists() {
+                            return DependencyStatus {
+                                name: "apksigner".to_string(),
+                                detected: true,
+                                version: Some("Local (Factory/build-tools)".to_string()),
+                                path: Some(jar.to_string_lossy().to_string()),
+                            };
+                        }
+                        let bat = p.join("apksigner.bat");
+                        if bat.exists() {
+                            return DependencyStatus {
+                                name: "apksigner".to_string(),
+                                detected: true,
+                                version: Some("Local (Factory/build-tools)".to_string()),
+                                path: Some(bat.to_string_lossy().to_string()),
+                            };
+                        }
+                    }
+                }
+            }
+            DependencyStatus {
+                name: "apksigner".to_string(),
+                detected: false,
+                version: None,
+                path: None,
+            }
+        }
         _ => DependencyStatus {
             name: name.to_string(),
             detected: false,
