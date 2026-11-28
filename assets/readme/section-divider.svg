@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 20" width="960" height="20" fill="none">
+  <defs>
+    <linearGradient id="divGrad" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CC8DB" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FAFAFA" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FBC02D" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .sweep { animation: sweepX 4s ease-in-out infinite; }
+      @keyframes sweepX {
+        0% { stroke-dashoffset: 960; }
+        100% { stroke-dashoffset: -960; }
+      }
+    </style>
+  </defs>
+  <line x1="0" y1="10" x2="960" y2="10" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <line class="sweep" x1="0" y1="10" x2="960" y2="10" stroke="url(#divGrad)" stroke-width="2" stroke-dasharray="220 740"/>
+</svg>

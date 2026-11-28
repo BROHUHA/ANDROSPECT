@@ -1,122 +1,152 @@
 <div align="center">
-  <img src="website/logo.png" alt="Androspect Logo" width="96" />
-  <h1>Androspect</h1>
-  <p><strong>Modern Android Telemetry, Device Management &amp; Automated APK Build Platform</strong></p>
+  <img src="assets/readme/hero-banner.svg" alt="Androspect Animated Banner" width="100%" />
 
-  <p>
-    <a href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">
-      <img src="https://img.shields.io/badge/release-v0.1.0-1cc8db?style=flat-square" alt="Release v0.1.0" />
-    </a>
-    <img src="https://img.shields.io/badge/platform-Windows%20x64-0d1117?style=flat-square" alt="Platform Windows x64" />
-    <img src="https://img.shields.io/badge/tauri-v2-fbc02d?style=flat-square" alt="Tauri v2" />
-    <img src="https://img.shields.io/badge/react-19-1cc8db?style=flat-square" alt="React 19" />
+  <br /><br />
+
+  <a href="https://androspect.vercel.app">
+    <img src="https://img.shields.io/badge/Website-androspect.vercel.app-0c0c0e?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" />
+  </a>
+  <a href="https://github.com/BROHUHA/ANDROSPECT/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v0.1.0-1CC8DB?style=for-the-badge&logo=github&logoColor=050507" alt="Release v0.1.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0c0c0e?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
+  <img src="https://img.shields.io/badge/Tauri-v2-FBC02D?style=for-the-badge&logo=tauri&logoColor=050507" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/React-19-1CC8DB?style=for-the-badge&logo=react&logoColor=050507" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-6-0c0c0e?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Node.js-Sidecar-0c0c0e?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+
+  <p align="center">
+    <a href="#-capabilities">Capabilities</a> •
+    <a href="#-architecture">Architecture</a> •
+    <a href="#-getting-started">Getting Started</a> •
+    <a href="#-payload-studio--networking">Networking</a> •
+    <a href="#-troubleshooting">Troubleshooting</a>
   </p>
 </div>
 
----
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
 
-## Overview
+## ⚡ Overview
 
-**Androspect** is a desktop platform built with **Tauri v2**, **React**, **TypeScript**, and **Node.js** sidecar services. It combines a native desktop control panel, real-time Socket.IO device telemetry, Windows Firewall automation, and an integrated APK synthesis and signing pipeline.
-
----
-
-## Key Features
-
-- **Native Desktop Shell (`Androspect/`):** Lightweight Rust/Tauri v2 backend with process supervision for local sidecar services.
-- **Automated APK Build Pipeline (`sidecar/build-server.js`):** Streamed build progress over SSE (`http://localhost:3001`) with `apktool`, `zipalign`, and `apksigner` (v1/v2/v3 signing) plus `sign.jar` fallback.
-- **Standalone & APK Binding Modes:** Build standalone Android packages (`Androspect-Client/`) or inject into existing APKs using `ACTIVITY` or `BOOT` entry hooks with granular permission selection.
-- **Live Device Telemetry (`sidecar/server.js`):** Socket.IO listener (`0.0.0.0:42474`, `allowEIO3: true`) with real-time device status, file browsing, SMS/call/contact inspection, camera/mic capture, and location tracking.
-- **Network & Firewall Automation:** Automatic LAN/WAN IP detection, dynamic port readiness checks (`check_firewall_ready`), and one-click Windows Firewall rule setup.
+**Androspect** is a **Tauri v2 + React + TypeScript** desktop platform designed for **authorized Android security research, device telemetry, and automated APK build workflows**. It pairs a lightweight Rust process supervisor with Node.js sidecar services for real-time Socket.IO telemetry and streamed APK compilation, patching, and signing.
 
 ---
 
-## Architecture
+## 🧩 Capabilities
 
-| Component | Path | Port | Description |
-|---|---|---|---|
-| **Desktop UI & Shell** | `Androspect/` | `1420` (dev) | Tauri v2 + React + TypeScript frontend and Rust supervisor |
-| **Build Server** | `Androspect/sidecar/build-server.js` | `3001` | Local HTTP/SSE server for APK compilation, patching, and signing |
-| **Telemetry Listener** | `Androspect/sidecar/server.js` | `42474` | Socket.IO server accepting incoming device connections |
-| **Android Client** | `Androspect-Client/` | — | Android client source (`androspect.mine.king.androspect`) |
-| **Landing Page** | `website/` | — | Static Vercel-ready web landing page |
+| Module | Icon | Description |
+| :--- | :---: | :--- |
+| **Native Rust Supervisor** | 🦀 | Launches and monitors local sidecars (`build-server.js` & `server.js`), manages ports, and handles clean shutdown. |
+| **Payload Studio** | 🛠️ | Real-time SSE build pipeline (`localhost:3001`) with `apktool`, `zipalign`, and `apksigner` (**v1 / v2 / v3** signing) + `sign.jar` fallback. |
+| **Standalone & APK Binding** | 📦 | Compile standalone APKs or inject into existing APKs via `ACTIVITY` or `BOOT` entry hooks with granular permission toggles. |
+| **Firewall & Network Check** | 🛡️ | Auto-detects active LAN/hotspot/WAN IPs, verifies Windows Firewall port rules (`check_firewall_ready`), and configures inbound rules cleanly. |
+| **Live Device Telemetry** | 📡 | Socket.IO listener (`0.0.0.0:42474`, `allowEIO3: true`) for device info, file browsing, SMS/calls/contacts, location, camera, and audio diagnostics. |
+| **Dependency Manager** | ⚙️ | Built-in checks and installers for Java JDK, Node.js, ADB (`platform-tools`), and Android `apksigner` (`build-tools`). |
 
----
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
 
-## Prerequisites
+## 🏗️ Architecture
 
-- **Node.js** (v18+ recommended) and **npm**
-- **Java JDK** (JDK 11+ / 17+ recommended, used by `apktool.jar`, `keytool`, and `apksigner`)
-- **Rust & Cargo** (required only when building from source)
-- **Android SDK Build-Tools / Platform-Tools** (`apksigner`, `adb` — can be installed from the in-app **Dependencies** page)
+<div align="center">
+  <img src="assets/readme/architecture-flow.svg" alt="Androspect Architecture Data Flow" width="100%" />
+</div>
 
----
+<br />
 
-## Getting Started
+| Component | Path | Port | Protocol / Role |
+| :--- | :--- | :---: | :--- |
+| **Desktop UI & Shell** | `Androspect/src/` & `src-tauri/` | `1420` (dev) | React 19 Titanium HUD + Tauri v2 Rust backend |
+| **APK Build Server** | `Androspect/sidecar/build-server.js` | `3001` | HTTP + SSE API for APK compilation, smali patching, and signing |
+| **Telemetry Listener** | `Androspect/sidecar/server.js` | `42474` | Socket.IO server (`EIO3`) communicating with Tauri over JSON stdio |
+| **Android Client** | `Androspect-Client/` | — | Android client module (`androspect.mine.king.androspect`) |
+| **Web Landing Page** | `website/` | — | Responsive editorial site deployed at [androspect.vercel.app](https://androspect.vercel.app) |
 
-### Option 1: Pre-built Windows Installer (Recommended)
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
 
-1. Download the latest installer (`Androspect_0.1.0_x64-setup.exe` or `Androspect_0.1.0_x64_en-US.msi`) from the [Releases](https://github.com/BROHUHA/ANDROSPECT/releases/latest) page.
-2. Ensure **Node.js** and **Java JDK** are installed on your system `PATH`.
+## 🚀 Getting Started
+
+### Option 1 — Pre-built Windows Installer (Recommended)
+
+1. Download **`Androspect_0.1.0_x64-setup.exe`** (NSIS) or **`Androspect_0.1.0_x64_en-US.msi`** (MSI) from the [Latest Release](https://github.com/BROHUHA/ANDROSPECT/releases/latest).
+2. Ensure **Node.js** (v18+) and **Java JDK** (JDK 11+ / 17+) are installed and available on your system `PATH`.
 3. Launch **Androspect**.
 
-### Option 2: Run from Source
+### Option 2 — Build & Run from Source
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/BROHUHA/ANDROSPECT.git
-   cd ANDROSPECT/Androspect
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/BROHUHA/ANDROSPECT.git
+cd ANDROSPECT/Androspect
 
-2. **Install frontend and sidecar dependencies**
-   ```bash
-   npm install
-   cd sidecar
-   npm install
-   cd ..
-   ```
+# 2. Install frontend & sidecar dependencies
+npm install
+cd sidecar && npm install && cd ..
 
-3. **Run in development mode**
-   ```bash
-   npm run tauri dev
-   ```
-   Tauri automatically launches the Vite frontend (`http://localhost:1420`), build server (`http://localhost:3001`), and Socket.IO listener (`0.0.0.0:42474`).
+# 3. Run in development mode (launches Vite + Build Server + C2 Listener)
+npm run tauri dev
 
-4. **Build production installers**
-   ```bash
-   npm run tauri build
-   ```
+# 4. Build production Windows installers (NSIS & MSI)
+npm run tauri build
+```
 
----
+<details>
+<summary>📋 <strong>Prerequisites Checklist</strong></summary>
 
-## Building & Connecting an APK
+- **Node.js** `>= 18` & `npm` — required for the frontend and both Node.js sidecars (`3001` & `42474`).
+- **Java JDK** `>= 11` (17+ recommended) — required for `apktool.jar`, `keytool`, and `apksigner.jar`.
+- **Rust & Cargo** — required only when compiling the Tauri shell from source.
+- **Android SDK Build-Tools / Platform-Tools** — `apksigner` and `adb` (can also be installed from the in-app **Dependencies** page).
 
-1. Open **Payload Builder** in the Androspect UI.
-2. Select your network mode:
-   - **LAN:** Best when the device and PC share the same Wi-Fi or mobile hotspot.
-   - **Public IP:** For remote networks (requires router port forwarding on your listener port).
-   - **Custom / DDNS:** For custom hostnames or tunnels.
-3. Verify the host IP and listener port (`42474` by default).
-4. Choose **Standalone** or **Inject into existing APK** (`ACTIVITY` or `BOOT`) and select the desired permission modules.
-5. Click **Build**. Signed output APKs are saved to `Downloads/Androspect/`.
+</details>
 
----
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
 
-## Troubleshooting
+## 🌐 Payload Studio & Networking
 
-- **Device not connecting:**
-  - Confirm the device can reach `http://<server-ip>:42474/` in a mobile browser (it should return `{"status":"online","service":"androspect-c2"}`).
-  - Verify Windows Firewall allows inbound TCP on the active listener port.
-  - Open the installed app at least once on the Android device (newly sideloaded apps remain in a stopped state until launched).
-- **APK fails to install on Android 14–16:**
-  - Uninstall any existing app with the same package name (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`).
-  - Ensure `apksigner` (v2/v3 signing) is installed via the **Dependencies** page.
-  - Use **Standalone** mode if a target APK uses `extractNativeLibs="false"`.
-- **Antivirus flags `classes.dex` during compilation:**
-  - Use the in-app Windows Defender exclusion helper or exclude `Androspect/Factory`.
+1. Open **Payload Builder** in the desktop app.
+2. Choose the network mode matching your test environment:
+   - 📶 **LAN:** Best when your PC and Android device are on the **same Wi-Fi or mobile hotspot** (no router port forwarding required).
+   - 🌍 **Public IP:** For remote networks behind a router (requires forwarding TCP port `42474` to your PC's LAN IP).
+   - 🔗 **Custom / DDNS:** Ideal for custom domains or tunnels (e.g., `cloudflared`, `ngrok`, `pinggy`) when on CGNAT/mobile data.
+3. Select **Standalone** or **Inject into existing APK** (`ACTIVITY` or `BOOT` hook) and choose your permission modules.
+4. Click **Build** — Androspect verifies Windows Firewall rules and saves the signed APK to `Downloads/Androspect/`.
 
----
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
 
-## Disclaimer
+## 🛠️ Troubleshooting
 
-This software is provided strictly for **educational, authorized testing, and security research purposes**. Use it only on devices you own or have explicit authorization to manage.
+<details>
+<summary>🔌 <strong>Device installed the APK but does not connect to the server</strong></summary>
+
+1. **Test reachability:** Open `http://<server-ip>:42474/` in the Android device's browser — it should return `{"status":"online","service":"androspect-c2","port":42474}`.
+2. **Launch the app once:** Newly sideloaded Android apps stay in `FLAG_STOPPED_STATE` until manually opened at least once.
+3. **Check bind method:** If you used `BOOT`, opening the app doesn't trigger `MainService` until reboot; use **ACTIVITY** or **Standalone** for immediate connection.
+4. **Check Windows Firewall:** Ensure inbound TCP is allowed on your chosen listener port (`42474` by default).
+
+</details>
+
+<details>
+<summary>📱 <strong>APK fails to install on Android 14 / 15 / 16</strong></summary>
+
+- **`INSTALL_FAILED_UPDATE_INCOMPATIBLE`:** Uninstall any existing app on the phone with the same package name before installing.
+- **`extractNativeLibs="false"` on bound APKs:** Android 15/16 devices with 16 KB page alignment may reject modified third-party native `.so` APKs; use **Standalone** mode instead.
+- **Play Protect prompt:** Temporarily disable Play Protect scanning on your test device if it blocks unknown sideloaded builds.
+
+</details>
+
+<details>
+<summary>🛡️ <strong>Windows Defender blocks <code>classes.dex</code> during APK compilation</strong></summary>
+
+- Use the in-app **Windows Defender Exclusion** button or manually add an exclusion for `Androspect/Factory`.
+
+</details>
+
+<img src="assets/readme/section-divider.svg" alt="" width="100%" />
+
+## ⚠️ Disclaimer
+
+> This project is provided strictly for **educational, authorized testing, and security research purposes**. Use it only on devices you own or have explicit written authorization to test.
+
+<div align="center">
+  <sub>Built with <strong>Tauri v2</strong>, <strong>React</strong>, <strong>TypeScript</strong>, and <strong>Node.js</strong> • <a href="https://androspect.vercel.app">androspect.vercel.app</a></sub>
+</div>

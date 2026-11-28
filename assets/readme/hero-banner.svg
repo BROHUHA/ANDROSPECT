@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="50%" stop-color="#0c0c10"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1CC8DB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1CC8DB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBC02D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FBC02D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pulseGrad" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CC8DB" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#1CC8DB" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FBC02D" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .float { animation: floatY 4.5s ease-in-out infinite; transform-origin: 155px 130px; }
+      .orbit { animation: spin 16s linear infinite; transform-origin: 155px 130px; }
+      .orbit-rev { animation: spinRev 22s linear infinite; transform-origin: 155px 130px; }
+      .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
+      .scan { animation: scanLine 3.6s ease-in-out infinite; }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.45; transform: scale(0.95); }
+        50% { opacity: 1; transform: scale(1.08); }
+      }
+      @keyframes scanLine {
+        0% { stroke-dashoffset: 960; }
+        100% { stroke-dashoffset: -960; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="1" y="1" width="958" height="258" rx="14" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="rgba(255,255,255,0.035)" stroke-width="1">
+    <line x1="0" y1="65" x2="960" y2="65"/>
+    <line x1="0" y1="130" x2="960" y2="130"/>
+    <line x1="0" y1="195" x2="960" y2="195"/>
+    <line x1="240" y1="0" x2="240" y2="260"/>
+    <line x1="480" y1="0" x2="480" y2="260"/>
+    <line x1="720" y1="0" x2="720" y2="260"/>
+  </g>
+
+  <!-- Ambient Glows -->
+  <circle cx="145" cy="140" r="110" fill="url(#glowCyan)"/>
+  <circle cx="170" cy="115" r="95" fill="url(#glowGold)"/>
+
+  <!-- Animated Orbital Rings around Logo -->
+  <circle class="orbit" cx="155" cy="130" r="82" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="6 10"/>
+  <circle class="orbit-rev" cx="155" cy="130" r="96" stroke="rgba(28,200,219,0.22)" stroke-width="1" stroke-dasharray="3 14"/>
+
+  <!-- Animated Androspect Logo -->
+  <g class="float" transform="translate(83, 58) scale(0.56)">
+    <path d="M84 62 A72 72 0 1 1 164 176 L154 152 A48 48 0 1 0 106 78 Z" fill="#FBC02D"/>
+    <circle cx="146" cy="100" r="22" fill="#FBC02D"/>
+    <path d="M172 194 A72 72 0 1 1 92 80 L102 104 A48 48 0 1 0 150 178 Z" fill="#1CC8DB"/>
+    <circle cx="110" cy="156" r="22" fill="#1CC8DB"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="295" y="114" fill="#FAFAFA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="52" font-weight="800" letter-spacing="6">ANDROSPECT</text>
+  <text x="297" y="148" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="14" letter-spacing="2">ANDROID TELEMETRY &amp; DEVICE MANAGEMENT PLATFORM</text>
+
+  <!-- Status Pill -->
+  <g transform="translate(297, 170)">
+    <rect x="0" y="0" width="320" height="28" rx="14" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)"/>
+    <circle class="pulse-dot" cx="18" cy="14" r="4.5" fill="#1CC8DB"/>
+    <text x="34" y="18.5" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" letter-spacing="1">TAURI V2 • REACT 19 • NODE SIDECAR</text>
+  </g>
+
+  <!-- Animated Bottom Scanline -->
+  <line class="scan" x1="20" y1="244" x2="940" y2="244" stroke="url(#pulseGrad)" stroke-width="2" stroke-dasharray="280 680"/>
+
+  <!-- HUD Corner Ticks -->
+  <path d="M12 24 V12 H24 M936 12 H948 V24 M12 236 V248 H24 M936 248 H948 V236" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+</svg>

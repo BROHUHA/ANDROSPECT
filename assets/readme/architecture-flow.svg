@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" fill="none">
+  <defs>
+    <style>
+      .flow { animation: dash 2.4s linear infinite; }
+      .flow-rev { animation: dashRev 2.8s linear infinite; }
+      .blink { animation: blink 2s ease-in-out infinite; }
+      @keyframes dash {
+        to { stroke-dashoffset: -36; }
+      }
+      @keyframes dashRev {
+        to { stroke-dashoffset: 36; }
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="218" rx="12" fill="#08080b" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Node 1: Android Client -->
+  <g transform="translate(36, 54)">
+    <rect width="190" height="112" rx="8" fill="#0f0f13" stroke="rgba(28,200,219,0.45)" stroke-width="1.5"/>
+    <circle class="blink" cx="18" cy="20" r="4" fill="#1CC8DB"/>
+    <text x="30" y="24" fill="#1CC8DB" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ANDROID CLIENT</text>
+    <text x="18" y="54" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="14" font-weight="600">Androspect APK</text>
+    <text x="18" y="76" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">Socket.IO (EIO3)</text>
+    <text x="18" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="10.5">Outbound → :42474</text>
+  </g>
+
+  <!-- Flow 1 -> 2 -->
+  <line x1="226" y1="110" x2="294" y2="110" stroke="rgba(28,200,219,0.3)" stroke-width="2"/>
+  <line class="flow" x1="226" y1="110" x2="294" y2="110" stroke="#1CC8DB" stroke-width="2" stroke-dasharray="8 10"/>
+
+  <!-- Node 2: Telemetry Listener -->
+  <g transform="translate(294, 54)">
+    <rect width="190" height="112" rx="8" fill="#0f0f13" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <circle class="blink" cx="18" cy="20" r="4" fill="#FAFAFA"/>
+    <text x="30" y="24" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LISTENER :42474</text>
+    <text x="18" y="54" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="14" font-weight="600">sidecar/server.js</text>
+    <text x="18" y="76" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">0.0.0.0:42474</text>
+    <text x="18" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="10.5">JSON stdio ↔ Tauri</text>
+  </g>
+
+  <!-- Flow 2 -> 3 -->
+  <line x1="484" y1="110" x2="552" y2="110" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+  <line class="flow-rev" x1="484" y1="110" x2="552" y2="110" stroke="#FAFAFA" stroke-width="2" stroke-dasharray="8 10"/>
+
+  <!-- Node 3: Tauri Desktop -->
+  <g transform="translate(552, 54)">
+    <rect width="180" height="112" rx="8" fill="#0f0f13" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <circle class="blink" cx="18" cy="20" r="4" fill="#FAFAFA"/>
+    <text x="30" y="24" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TAURI V2 + REACT</text>
+    <text x="18" y="54" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="14" font-weight="600">Androspect UI</text>
+    <text x="18" y="76" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">Rust Supervisor</text>
+    <text x="18" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="10.5">Firewall &amp; IPC</text>
+  </g>
+
+  <!-- Flow 3 -> 4 -->
+  <line x1="732" y1="110" x2="778" y2="110" stroke="rgba(251,192,45,0.3)" stroke-width="2"/>
+  <line class="flow" x1="732" y1="110" x2="778" y2="110" stroke="#FBC02D" stroke-width="2" stroke-dasharray="8 10"/>
+
+  <!-- Node 4: Build Server -->
+  <g transform="translate(778, 54)">
+    <rect width="146" height="112" rx="8" fill="#0f0f13" stroke="rgba(251,192,45,0.45)" stroke-width="1.5"/>
+    <circle class="blink" cx="16" cy="20" r="4" fill="#FBC02D"/>
+    <text x="27" y="24" fill="#FBC02D" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">BUILD :3001</text>
+    <text x="16" y="54" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">build-server.js</text>
+    <text x="16" y="76" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10.5">apktool/zipalign</text>
+    <text x="16" y="94" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="10.5">apksigner v1/2/3</text>
+  </g>
+</svg>
